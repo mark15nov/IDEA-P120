@@ -1,0 +1,113 @@
+import { SectorConfig } from "./types";
+
+export const inmobiliarias: SectorConfig = {
+  id: "inmobiliarias",
+  name: "Inmobiliarias",
+  emoji: "🏠",
+  description: "Desarrollos, brokers, administradoras",
+  questions: [
+    {
+      id: "facturacion_mensual",
+      question: "¿Cuánto facturas al mes en comisiones y ventas?",
+      type: "number",
+      placeholder: "Ej: 500000",
+      prefix: "$",
+      area: "finanzas",
+    },
+    {
+      id: "propiedades_activas",
+      question: "¿Cuántas propiedades activas tienes en portafolio?",
+      type: "number",
+      placeholder: "Ej: 40",
+      area: "operaciones",
+    },
+    {
+      id: "agentes",
+      question: "¿Cuántos agentes o asesores inmobiliarios tienes?",
+      type: "number",
+      placeholder: "Ej: 8",
+      area: "rrhh",
+    },
+    {
+      id: "tipo_operacion",
+      question: "¿Cuál es tu tipo principal de operación?",
+      type: "select",
+      options: ["Venta", "Renta", "Ambas", "Desarrollo propio"],
+      area: "ventas",
+    },
+    {
+      id: "ticket_promedio",
+      question: "¿Cuál es el ticket promedio de tus propiedades?",
+      type: "number",
+      placeholder: "Ej: 3500000",
+      prefix: "$",
+      area: "ventas",
+    },
+    {
+      id: "cierres_mes",
+      question: "¿Cuántas operaciones cierras al mes en promedio?",
+      type: "number",
+      placeholder: "Ej: 5",
+      area: "ventas",
+    },
+    {
+      id: "fuente_leads",
+      question: "¿De dónde vienen la mayoría de tus prospectos?",
+      type: "select",
+      options: ["Portales inmobiliarios", "Redes sociales", "Referidos", "Google Ads", "Walk-in", "Otro"],
+      area: "marketing",
+    },
+    {
+      id: "tiempo_cierre",
+      question: "¿Cuánto tarda en promedio un cierre desde el primer contacto?",
+      type: "select",
+      options: ["Menos de 1 mes", "1-3 meses", "3-6 meses", "Más de 6 meses"],
+      area: "operaciones",
+    },
+    {
+      id: "gastos_fijos",
+      question: "¿Cuánto gastas al mes en operación (renta, nómina, publicidad)?",
+      type: "number",
+      placeholder: "Ej: 120000",
+      prefix: "$",
+      area: "finanzas",
+    },
+    {
+      id: "herramientas",
+      question: "¿Usas algún CRM o herramienta para gestionar propiedades?",
+      type: "select",
+      options: ["Sí, un CRM especializado", "Excel/Sheets", "WhatsApp y notas", "No uso nada formal"],
+      area: "operaciones",
+    },
+  ],
+  kpis: [
+    { id: "comision_promedio", name: "Comisión promedio", area: "finanzas", format: "currency", higherIsBetter: true },
+    { id: "propiedades_vendidas_mes", name: "Propiedades vendidas/mes", area: "ventas", format: "number", higherIsBetter: true },
+    { id: "tiempo_cierre_dias", name: "Tiempo de cierre (días)", area: "operaciones", format: "days", higherIsBetter: false },
+    { id: "tasa_conversion", name: "Tasa de conversión", area: "ventas", format: "percentage", higherIsBetter: true },
+  ],
+  alertRules: [
+    {
+      id: "propiedad_estancada",
+      area: "ventas",
+      condition: "Propiedad sin movimiento > 90 días",
+      severity: "precaucion",
+      title: "Propiedad estancada",
+      description: "Revisa precio o estrategia de difusión",
+    },
+  ],
+  benchmarks: {
+    comision_promedio: { min: 3, max: 6, unit: "%" },
+    tiempo_cierre_dias: { min: 30, max: 120, unit: "días" },
+  },
+  tools: [
+    {
+      id: "calculadora_comisiones",
+      name: "Calculadora de comisiones",
+      description: "Calcula comisiones por operación",
+      area: "finanzas",
+      type: "calculadora",
+      plan: "free",
+    },
+  ],
+};

@@ -1,0 +1,113 @@
+import { SectorConfig } from "./types";
+
+export const logistica: SectorConfig = {
+  id: "logistica",
+  name: "Logística",
+  emoji: "🚛",
+  description: "Transportistas, almacenes, fulfillment, mensajería",
+  questions: [
+    {
+      id: "facturacion_mensual",
+      question: "¿Cuánto facturas al mes?",
+      type: "number",
+      placeholder: "Ej: 2000000",
+      prefix: "$",
+      area: "finanzas",
+    },
+    {
+      id: "unidades",
+      question: "¿Cuántas unidades de transporte operas?",
+      type: "number",
+      placeholder: "Ej: 15",
+      area: "operaciones",
+    },
+    {
+      id: "empleados",
+      question: "¿Cuántos empleados tienes (choferes + administrativos)?",
+      type: "number",
+      placeholder: "Ej: 25",
+      area: "rrhh",
+    },
+    {
+      id: "tipo_servicio",
+      question: "¿Qué tipo de servicio ofreces?",
+      type: "select",
+      options: ["Carga completa", "Paquetería", "Última milla", "Almacén/fulfillment", "Mudanzas", "Mixto"],
+      area: "operaciones",
+    },
+    {
+      id: "entregas_mes",
+      question: "¿Cuántas entregas realizas al mes?",
+      type: "number",
+      placeholder: "Ej: 500",
+      area: "operaciones",
+    },
+    {
+      id: "clientes_activos",
+      question: "¿Cuántos clientes activos tienes?",
+      type: "number",
+      placeholder: "Ej: 30",
+      area: "clientes",
+    },
+    {
+      id: "gasto_combustible",
+      question: "¿Cuánto gastas al mes en combustible?",
+      type: "number",
+      placeholder: "Ej: 200000",
+      prefix: "$",
+      area: "finanzas",
+    },
+    {
+      id: "gasto_mantenimiento",
+      question: "¿Cuánto gastas al mes en mantenimiento de unidades?",
+      type: "number",
+      placeholder: "Ej: 80000",
+      prefix: "$",
+      area: "finanzas",
+    },
+    {
+      id: "cobertura",
+      question: "¿Cuál es tu zona de cobertura?",
+      type: "select",
+      options: ["Local/metropolitana", "Regional (varios estados)", "Nacional", "Internacional"],
+      area: "operaciones",
+    },
+    {
+      id: "herramientas",
+      question: "¿Usas algún sistema de rastreo o TMS?",
+      type: "select",
+      options: ["Sí, GPS + TMS", "Solo GPS", "Excel/Sheets", "WhatsApp y notas", "Nada formal"],
+      area: "operaciones",
+    },
+  ],
+  kpis: [
+    { id: "costo_por_entrega", name: "Costo por entrega", area: "finanzas", format: "currency", higherIsBetter: false },
+    { id: "entregas_a_tiempo", name: "Entregas a tiempo", area: "operaciones", format: "percentage", higherIsBetter: true },
+    { id: "utilizacion_flota", name: "Utilización de flota", area: "operaciones", format: "percentage", higherIsBetter: true },
+    { id: "ingreso_por_unidad", name: "Ingreso por unidad", area: "finanzas", format: "currency", higherIsBetter: true },
+  ],
+  alertRules: [
+    {
+      id: "unidad_sin_viaje",
+      area: "operaciones",
+      condition: "Unidad sin asignación > 3 días",
+      severity: "precaucion",
+      title: "Unidad ociosa",
+      description: "Unidad sin viajes asignados, revisa programación",
+    },
+  ],
+  benchmarks: {
+    entregas_a_tiempo: { min: 85, max: 98, unit: "%" },
+    utilizacion_flota: { min: 70, max: 90, unit: "%" },
+  },
+  tools: [
+    {
+      id: "calculadora_costos_viaje",
+      name: "Calculadora de costos por viaje",
+      description: "Calcula costo real por viaje incluyendo combustible y mantenimiento",
+      area: "finanzas",
+      type: "calculadora",
+      plan: "free",
+    },
+  ],
+};

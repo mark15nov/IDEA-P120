@@ -1,0 +1,113 @@
+import { SectorConfig } from "./types";
+
+export const despachosContables: SectorConfig = {
+  id: "despachos-contables",
+  name: "Despachos Contables",
+  emoji: "📊",
+  description: "Contadores, fiscalistas, outsourcing contable",
+  questions: [
+    {
+      id: "facturacion_mensual",
+      question: "¿Cuánto facturas al mes por honorarios?",
+      type: "number",
+      placeholder: "Ej: 300000",
+      prefix: "$",
+      area: "finanzas",
+    },
+    {
+      id: "clientes_activos",
+      question: "¿Cuántos clientes activos manejas?",
+      type: "number",
+      placeholder: "Ej: 60",
+      area: "clientes",
+    },
+    {
+      id: "empleados",
+      question: "¿Cuántas personas trabajan en tu despacho?",
+      type: "number",
+      placeholder: "Ej: 5",
+      area: "rrhh",
+    },
+    {
+      id: "servicios_principales",
+      question: "¿Cuál es tu servicio principal?",
+      type: "select",
+      options: ["Contabilidad general", "Fiscal/impuestos", "Auditoría", "Nóminas/outsourcing", "Consultoría financiera"],
+      area: "operaciones",
+    },
+    {
+      id: "honorario_promedio",
+      question: "¿Cuál es tu honorario mensual promedio por cliente?",
+      type: "number",
+      placeholder: "Ej: 5000",
+      prefix: "$",
+      area: "finanzas",
+    },
+    {
+      id: "tipo_clientes",
+      question: "¿Qué tipo de clientes manejas principalmente?",
+      type: "select",
+      options: ["Personas físicas", "PyMEs", "Empresas medianas", "Mixto"],
+      area: "clientes",
+    },
+    {
+      id: "herramientas",
+      question: "¿Qué sistema contable usas?",
+      type: "select",
+      options: ["CONTPAQi", "Aspel", "SAP", "QuickBooks", "Excel", "Otro"],
+      area: "operaciones",
+    },
+    {
+      id: "declaraciones_mes",
+      question: "¿Cuántas declaraciones presentas al mes?",
+      type: "number",
+      placeholder: "Ej: 80",
+      area: "operaciones",
+    },
+    {
+      id: "gastos_fijos",
+      question: "¿Cuánto gastas al mes en operación?",
+      type: "number",
+      placeholder: "Ej: 80000",
+      prefix: "$",
+      area: "finanzas",
+    },
+    {
+      id: "captacion",
+      question: "¿Cómo consigues nuevos clientes?",
+      type: "select",
+      options: ["Referidos", "Redes sociales", "Google", "Networking", "No tengo estrategia"],
+      area: "marketing",
+    },
+  ],
+  kpis: [
+    { id: "ingreso_por_cliente", name: "Ingreso por cliente", area: "finanzas", format: "currency", higherIsBetter: true },
+    { id: "clientes_por_contador", name: "Clientes por contador", area: "operaciones", format: "number", higherIsBetter: false },
+    { id: "tasa_retencion", name: "Tasa de retención", area: "clientes", format: "percentage", higherIsBetter: true },
+    { id: "margen_operativo", name: "Margen operativo", area: "finanzas", format: "percentage", higherIsBetter: true },
+  ],
+  alertRules: [
+    {
+      id: "cliente_moroso",
+      area: "finanzas",
+      condition: "Cliente con pago pendiente > 30 días",
+      severity: "precaucion",
+      title: "Cliente moroso",
+      description: "Revisa cobranza de honorarios pendientes",
+    },
+  ],
+  benchmarks: {
+    ingreso_por_cliente: { min: 3000, max: 8000, unit: "$/mes" },
+    clientes_por_contador: { min: 15, max: 30, unit: "clientes" },
+  },
+  tools: [
+    {
+      id: "calculadora_honorarios",
+      name: "Calculadora de honorarios",
+      description: "Calcula honorarios sugeridos por tipo de servicio",
+      area: "finanzas",
+      type: "calculadora",
+      plan: "free",
+    },
+  ],
+};

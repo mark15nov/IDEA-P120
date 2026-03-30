@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Background — grafito acero */
+  --color-bg-primary: #374151;
+  --color-bg-surface: #3f4a5c;
+  --color-bg-elevated: #4b5563;
+  --color-border-subtle: rgba(255, 255, 255, 0.12);
+  --color-border-medium: rgba(255, 255, 255, 0.2);
+
+  /* Brand — naranja señal */
+  --color-brand: #fb923c;
+  --color-brand-light: #fdba74;
+  --color-brand-dark: #f97316;
+
+  /* Steel */
+  --color-steel: #374151;
+  --color-steel-light: #4b5563;
+  --color-steel-dark: #1f2937;
+
+  /* Semantic */
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+  --color-success: #10b981;
+
+  /* Area colors */
+  --color-area-finanzas: #ef4444;
+  --color-area-ventas: #f59e0b;
+  --color-area-operaciones: #f97316;
+  --color-area-clientes: #10b981;
+  --color-area-rrhh: #3b82f6;
+  --color-area-marketing: #8b5cf6;
+
+  /* Text — light on dark */
+  --color-text-primary: #f9fafb;
+  --color-text-secondary: #d1d5db;
+  --color-text-muted: #9ca3af;
+
+  /* Fonts */
+  --font-sans: "Inter", var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", var(--font-geist-mono), monospace;
+  --font-display: "Inter", var(--font-geist-sans), system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #2d3748;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ═══════════════════════════════════════════════
+   GLASSMORPHISM — iOS frosted glass effect
+   ═══════════════════════════════════════════════ */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.05) inset,
+    0 2px 8px rgba(0, 0, 0, 0.15),
+    0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.glass-card-hover:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(251, 146, 60, 0.35);
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.08) inset,
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    0 0 24px rgba(251, 146, 60, 0.08);
+}
+
+/* Stronger glass for sidebar/modals */
+.glass-strong {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(60px) saturate(200%);
+  -webkit-backdrop-filter: blur(60px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.04) inset,
+    0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Gradient text — AEVO brand */
+.gradient-text {
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 50%, #fdba74 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gauge component styles */
+.gauge-arc {
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+/* Blur overlay for locked content */
+.content-locked {
+  filter: blur(8px);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Pattern background — subtle */
+.pattern-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Number highlighting in chat */
+.highlight-positive {
+  color: var(--color-success);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+.highlight-negative {
+  color: var(--color-danger);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* Input styling for dark bg */
+.input-glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--color-text-primary);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-glass::placeholder {
+  color: var(--color-text-muted);
+}
+.input-glass:focus {
+  outline: none;
+  border-color: rgba(251, 146, 60, 0.5);
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.1);
+}
